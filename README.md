@@ -4,10 +4,10 @@ Which New York counties have the wires but not the subscribers, and which don't 
 
 # My findings: 
 
-- * It's largely a problem of adoption rather missing infrastructure. Approximately 1.8M New York households don't subscribe to cable, fiber or DSL, and 85% of them live in counties where wired  100/20 service reaches at least 35% of homes.
-- * Nearly half of these homes are located within New York City. THe five boroughs hold 47% of them. The clearest gap can be seen in The Bronx where wired service reaches 99.7% of residential locations, but only 65% of the households are subscribed. 19% of Bronx households rely on a cellular data plan alone. 
-- * The lowest adoption rate in New York is upstate despite still not being an infrastructure issue. Cattaraugus has the lowest wired subscription rate of any county (62%), even though 95% of its locations can get service. 
-- * Where infrastructure is missing, adoption figures are also low. The counties under 90% availability, e.g., Franklin, Lewis, Wyoming, and Yates, mostly fall below the statewide adoption rate as well. They need BOTH build-out and adoption programs.
+* It's largely a problem of adoption rather missing infrastructure. Approximately 1.8M New York households don't subscribe to cable, fiber or DSL, and 85% of them live in counties where wired  100/20 service reaches at least 35% of homes.
+* Nearly half of these homes are located within New York City. THe five boroughs hold 47% of them. The clearest gap can be seen in The Bronx where wired service reaches 99.7% of residential locations, but only 65% of the households are subscribed. 19% of Bronx households rely on a cellular data plan alone. 
+* The lowest adoption rate in New York is upstate despite still not being an infrastructure issue. Cattaraugus has the lowest wired subscription rate of any county (62%), even though 95% of its locations can get service. 
+* Where infrastructure is missing, adoption figures are also low. The counties under 90% availability, e.g., Franklin, Lewis, Wyoming, and Yates, mostly fall below the statewide adoption rate as well. They need BOTH build-out and adoption programs.
 
 ![Scatter plot of New York's 62 counties: wired availability vs. household subscription](output/scatter_availability_vs_adoption.png)
 
