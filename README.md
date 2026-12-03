@@ -11,6 +11,8 @@ This project compares **fixed broadband availability** from the FCC National Bro
 | Infrastructure gap | low | high | Network build-out |
 | Double gap | low | low | Both |
 
+![Scatter plot of New York's 62 counties: wired availability vs. household subscription](output/scatter_availability_vs_adoption.png)
+
 **Map:** https://emilbastien.github.io/ny-broadband-gap/
 
 ## Data
