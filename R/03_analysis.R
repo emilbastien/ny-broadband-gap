@@ -19,10 +19,10 @@ library(sf)
 library(ggrepel)
 library(scales)
 
-for dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
+for (d in c("data/processed", "output")) dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
 acs <- st_read("data/processed/acs_ny_counties.geojson", quiet = TRUE)
-fcc <- read_csv("data/processed/fcc_ny_counties.csv", col_types = cols(GEOID = "output"))
+fcc <- read_csv("data/processed/fcc_ny_counties.csv", col_types = cols(GEOID = "c"))
 
 df <- acs |>
   inner_join(fcc, by = "GEOID")
@@ -56,8 +56,10 @@ cat("\nSplits: availability", percent(AVAIL_CUT), "| adoption (statewide)", perc
 hl <- df |> st_drop_geometry() |> mutate(no_wired = hh_total * (1 - wired_adopt))
 tot <- sum(hl$no_wired)
 cat("Households without a cable/fiber/DSL subscription:", comma(tot), "\n")
-cat("  share living in counties where >=95% of locations have wired 100/20:",
+cat("  share living in counties where >=90% of locations have wired 100/20:",
     percent(sum(hl$no_wired[hl$wired_avail >= 0.90]) / tot, 0.1), "\n")
+cat("  share living in counties where >=95% of locations have wired 100/20:",
+    percent(sum(hl$no_wired[hl$wired_avail >= 0.95]) / tot, 0.1), "\n")
 cat("  share in the five NYC boroughs:",
     percent(sum(hl$no_wired[hl$GEOID %in% c("36005","36047","36061","36081","36085")]) / tot, 0.1), "\n")
 cat("\nLocations per household (seasonal/vacation homes inflate FCC denominators):\n")

@@ -11,7 +11,7 @@ library(tidycensus)
 library(tidyverse)
 library(sf)
 
-for dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
+dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
 
 ACS_YEAR <- 2024   # 2020-2024 5-year estimates (released Jan 29, 2026).
                    # Bump to 2025 once the 2021-2025 5-year release is out.
