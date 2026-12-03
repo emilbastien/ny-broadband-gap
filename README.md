@@ -2,6 +2,17 @@
 
 Which New York counties have the wires but not the subscribers, and which don't have the wires at all?
 
+# My findings: 
+
+-It's largely a problem of adoption rather missing infrastructure. Approximately 1.8M New York households don't subscribe to cable, fiber or DSL, and 85% of them live in counties where wired  100/20 service reaches at least 35% of homes.
+-Nearly half of these homes are located within New York City. THe five boroughs hold 47% of them. The clearest gap can be seen in The Bronx where wired service reaches 99.7% of residential locations, but only 65% of the households are subscribed. 19% of Bronx households rely on a cellular data plan alone. 
+-The lowest adoption rate in New York is upstate despite still not being an infrastructure issue. Cattaraugus has the lowest wired subscription rate of any county (62%), even though 95% of its locations can get service. 
+-Where infrastructure is missing, adoption figures are also low. The counties under 90% availability, e.g., Franklin, Lewis, Wyoming, and Yates, mostly fall below the statewide adoption rate as well. They need BOTH build-out and adoption programs.
+
+![Scatter plot of New York's 62 counties: wired availability vs. household subscription](output/scatter_availability_vs_adoption.png)
+
+**Map:** https://emilbastien.github.io/ny-broadband-gap/
+
 This project compares **fixed broadband availability** from the FCC National Broadband Map with **household broadband subscriptions** from the American Community Survey for all 62 New York counties. It then sorts counties into four groups:
 
 | Group | Availability | Adoption | What it suggests |
@@ -11,9 +22,7 @@ This project compares **fixed broadband availability** from the FCC National Bro
 | Infrastructure gap | low | high | Network build-out |
 | Double gap | low | low | Both |
 
-![Scatter plot of New York's 62 counties: wired availability vs. household subscription](output/scatter_availability_vs_adoption.png)
 
-**Map:** https://emilbastien.github.io/ny-broadband-gap/
 
 ## Data
 
@@ -29,8 +38,9 @@ This project compares **fixed broadband availability** from the FCC National Bro
 - **Different time periods.** ACS 5-year estimates pool survey responses from 2020–2024; the FCC data is a point-in-time snapshot. The Affordable Connectivity Program ended in mid-2024, inside the ACS window, so its effect on adoption is not isolated here.
 - **Provider-reported availability.** FCC availability is reported by providers and can overstate real coverage, though it is subject to a challenge process.
 - **Small counties.** ACS margins of error are large for low-population counties (e.g., Hamilton). These are flagged as low reliability on the map and in the table.
-- **Relative groups.** Groups are split at the median county, so "low" means below the typical New York county, not below a policy target.
+- **Relative groups.** Groups are split at the 90% availability and at the state adoption rate, so "low" means below the typical New York county, not below a policy target.
 - **County level hides a lot.** A county with a dense city and rural hinterland averages them together. Tract-level analysis is a natural next step.
+- **Other kinds of broadband.** Cellular-only households (B28002_006) are not counted as adopters, bus the share is reported in the table for context.
 
 ## Reproduce
 
@@ -43,7 +53,7 @@ Outputs: `output/scatter_availability_vs_adoption.png`, `output/ny_broadband_gap
 
 ### Mapbox token
 
-`04_map.R` uses Mapbox if `MAPBOX_PUBLIC_TOKEN` is set in your `.Renviron`, otherwise a free MapLibre basemap. This project uses a MapLibre basemap.
+`04_map.R` uses Mapbox if `MAPBOX_PUBLIC_TOKEN` is set in your `.Renviron`, otherwise a free MapLibre basemap.
 
 ## Structure
 

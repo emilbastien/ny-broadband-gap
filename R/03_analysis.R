@@ -57,7 +57,7 @@ hl <- df |> st_drop_geometry() |> mutate(no_wired = hh_total * (1 - wired_adopt)
 tot <- sum(hl$no_wired)
 cat("Households without a cable/fiber/DSL subscription:", comma(tot), "\n")
 cat("  share living in counties where >=95% of locations have wired 100/20:",
-    percent(sum(hl$no_wired[hl$wired_avail >= 0.95]) / tot, 0.1), "\n")
+    percent(sum(hl$no_wired[hl$wired_avail >= 0.90]) / tot, 0.1), "\n")
 cat("  share in the five NYC boroughs:",
     percent(sum(hl$no_wired[hl$GEOID %in% c("36005","36047","36061","36081","36085")]) / tot, 0.1), "\n")
 cat("\nLocations per household (seasonal/vacation homes inflate FCC denominators):\n")
