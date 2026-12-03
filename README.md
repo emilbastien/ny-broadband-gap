@@ -11,7 +11,7 @@ This project compares **fixed broadband availability** from the FCC National Bro
 | Infrastructure gap | low | high | Network build-out |
 | Double gap | low | low | Both |
 
-**Map:** `https://<your-username>.github.io/ny-broadband-gap/`
+**Map:** https://emilbastien.github.io/ny-broadband-gap/
 
 ## Data
 
