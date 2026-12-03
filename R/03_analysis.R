@@ -19,10 +19,10 @@ library(sf)
 library(ggrepel)
 library(scales)
 
-for (d in c("data/processed", "output")) dir.create(d, showWarnings = FALSE, recursive = TRUE)
+for dir.create("data/processed", showWarnings = FALSE, recursive = TRUE)
 
 acs <- st_read("data/processed/acs_ny_counties.geojson", quiet = TRUE)
-fcc <- read_csv("data/processed/fcc_ny_counties.csv", col_types = cols(GEOID = "c"))
+fcc <- read_csv("data/processed/fcc_ny_counties.csv", col_types = cols(GEOID = "output"))
 
 df <- acs |>
   inner_join(fcc, by = "GEOID")
@@ -30,7 +30,7 @@ stopifnot(nrow(df) == 62)
 
 AVAIL_CUT <- 0.90
 state_adopt <- sum(df$hh_total * df$wired_adopt) / sum(df$hh_total)
-med_avail <- AVAIL_CUT     # names kept so the plot code below still works
+med_avail <- AVAIL_CUT
 med_adopt <- state_adopt
 
 df <- df |>
